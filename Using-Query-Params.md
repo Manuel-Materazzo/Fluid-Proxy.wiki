@@ -8,7 +8,7 @@ TBD
 
 | Parameter | Description | Example | UrlEncoded Example |
 | :-- | :-- | :-- | :-- |
-| `url` | The url to fetch | http://example.com | http%3A%2F%2Fexample.com |
+| `url` | The url to fetch | `http://example.com` | `http%3A%2F%2Fexample.com` |
 | `requestHeaders` | Every key-value pair within this object will be sent to the proxed URL while fetching. |`{"referer":"http://example.com/","foo":"bar"}` | `%7B%22referer%22%3A%22http%3A%2F%2Fexample.com%22%2C%22foo%22%3A%22bar%22%7D` | 
 | `requestBody` | This object will be sent as it is to the proxed URL as the request body while fetching. |`{"foo":"bar"}` | `%7B%22foo%22%3A%22bar%22%7D` | 
 | `requestMethod` | The method to use for the request, can be `GET`, `POST`, `PUT`, `PATCH`, `DELETE` or `OPTIONS`. Any non-standard method should also be fine. |`GET` | `GET` | 
