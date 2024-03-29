@@ -1,5 +1,4 @@
 # `GET /queryparam`
-## Description
 TBD
 > [!IMPORTANT]  
 > Query params **MUST** be UrlEncoded to avoid disasters, see examples.
