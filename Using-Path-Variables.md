@@ -1,4 +1,4 @@
-## `GET /path-variable/{REQUEST_METHOD}/{REQUEST_HEADERS}/{REWRITE_URLS}/{REQUEST_BODY}/{URL}`
+## `GET` `/path-variable/{REQUEST_METHOD}/{REQUEST_HEADERS}/{REWRITE_URLS}/{REQUEST_BODY}/{URL}`
 
 This endpoint provides an alternative way to proxy web requests, using path variables. It offers a subset of the functionality compared to other endpoint, and is designed to manipulate the request sent to the target website when you have no better choices.
 
