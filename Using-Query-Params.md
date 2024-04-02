@@ -1,5 +1,11 @@
 # `GET /queryparam`
-TBD
+
+This is the recomended way to use Fluid-Proxy, this endpoint is designed to easily manipulate both the request sent to the target website and the response received by using query parameters.
+
+The GET /queryparam endpoint accepts a variety of parameters, each offering a some degree of customization for your web requests and responses. From changing the request method and body to modifying the response headers and body, this endpoint provides comprehensive control over your HTTP/HTTPS interactions.
+
+In the following sections, we’ll explore each parameter in detail, providing a description, example usage, and URL-encoded example for each one.
+
 > [!IMPORTANT]  
 > Query params **MUST** be UrlEncoded to avoid disasters, see examples.
 ***
@@ -19,4 +25,13 @@ TBD
 | `responseRewriteUrls` | When enabled, will edit the fetched response body and rewrite any relative URL to a full proxied URL. For example `<link href="/css/style.css">` would be modified to `<link href="http://proxy:3000/http://example.com/css/style.css">`.|`true` | `true` | 
 
 ## Sample Call
-TBD
+```
+curl --location --globoff 'localhost:3000/queryparam/'\
+'?url=https%3A%2F%2Fexample.com'\
+'&responseRewriteUrls=true'\
+'&responseHeaders=%7B%22foo%22%3A%22bar%22%7D'\
+'&responseBodyHtmlAppend=%7B%22body%22%3A%22%3Cp%3Ebody%20tag%20append%3C%2Fp%3E%22%7D'\
+'&responseBodyHtmlPrepend=%7B%22body%22%3A%22%3Cp%3Ebody%20tag%20prepend%3C%2Fp%3E%22%7D'\
+'&responseBodyRegexReplace=%7B%22Example%20Domain%22%3A%22Regex%20content%20replacement%22%7D'
+```
+Will return https://example.com/ with the "More information..." url pointing to fluid-proxy, a `foo: bar` header, the main H1 replaced with "Regex content replacement", a "body tag prepend" at the start and "body tag append" at the end of the body.
