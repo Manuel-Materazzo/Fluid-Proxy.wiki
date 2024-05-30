@@ -1,0 +1,33 @@
+# `GET /header`
+
+This is the standard way to use Fluid-Proxy, this endpoint is designed to be compatible with http/https proxy standards while still providing an easy  way to manipulate both the request sent to the target website and the response received by using headers.
+
+The GET /header endpoint accepts a variety of parameters, each offering a some degree of customization for your web requests and responses. From changing the request method and body to modifying the response headers and body, this endpoint provides comprehensive control over your HTTP/HTTPS interactions.
+
+In the following sections, we’ll explore each parameter in detail, providing a description and an example for each one.
+
+***
+
+### Params
+
+| Parameter | Description | Example |
+| :-- | :-- | :-- |
+| `host` | The url to fetch | `http://example.com` |
+| `requestHeaders` | Every key-value pair within this object will be sent to the proxed URL while fetching. |`{"referer":"http://example.com/","foo":"bar"}` | 
+| `requestBody` | This object will be sent as it is to the proxed URL as the request body while fetching. |`{"foo":"bar"}`
+| `requestMethod` | The method to use for the request, can be `GET`, `POST`, `PUT`, `PATCH`, `DELETE` or `OPTIONS`. Any non-standard method should also be fine. |`GET` |
+| `responseHeaders` | Every key-value pair within this object will be added/replaced to the fetched response headers. Note that common permissive CORS and X-Frame-Options headers are already added by default. | `{"referer":"http://example.com/","foo":"bar"}` |
+| `responseBodyHtmlAppend` | Every `key` within this object represents a **CSS selector**. After the proxed URL is fetched, the body will be queried with a `querySelectorAll(key)` and the `value` will be appended as **last child** of every matched element. Works only with HTML responses. |`{"body":"<p>hello from the bottom of the page</p>"}` |
+| `responseBodyHtmlPrepend` |Every `key` within this object represents a **CSS selector**. After the proxed URL is fetched, the body will be queried with a `querySelectorAll(key)` and the `value` will be appended as **first child** of every matched element. Works only with HTML responses. | `{"body":"<style>background: red;</style>"}` |
+| `responseBodyRegexReplace` | Every `key` within this object represents a **RegExp expression**. After the proxed URL is fetched, the body will be searched with every RegExp, and any matches will be replaced with the `value`. |`{"\d+":"numbers begone!"}` |
+
+## Sample Call
+```
+curl --location 'localhost:3000/header' \
+--header 'Host: https://example.com' \
+--header 'responseHeaders: {"foo":"bar"}' \
+--header 'responseBodyHtmlAppend: {"body":"<p>body tag append</p>"}' \
+--header 'responseBodyHtmlPrepend: {"body":"<p>body tag prepend</p>"}' \
+--header 'responseBodyRegexReplace: {"Example Domain":"Regex content replacement"}'
+```
+Will return https://example.com/ with a `foo: bar` header, the main H1 replaced with "Regex content replacement", a "body tag prepend" at the start and "body tag append" at the end of the body.
