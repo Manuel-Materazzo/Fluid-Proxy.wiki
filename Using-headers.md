@@ -1,8 +1,11 @@
-# `GET /header`
+# `/header`
 
 This is the standard way to use Fluid-Proxy, this endpoint is designed to be compatible with http/https proxy standards while still providing an easy  way to manipulate both the request sent to the target website and the response received by using headers.
 
-The GET /header endpoint accepts a variety of parameters, each offering a some degree of customization for your web requests and responses. From changing the request method and body to modifying the response headers and body, this endpoint provides comprehensive control over your HTTP/HTTPS interactions.
+The /header endpoint accepts a variety of parameters, each offering a some degree of customization for your web requests and responses. From changing the request method and body to modifying the response headers and body, this endpoint provides comprehensive control over your HTTP/HTTPS interactions.
+
+> [!NOTE]  
+> This endpoint can be invoked with any method (`GET`,`DELETE`,`OPTIONS`...) and by default will use the same method to request the proxied url. To change this behaviour, you can use the `requestMethod` parameter.
 
 In the following sections, we’ll explore each parameter in detail, providing a description and an example for each one.
 
