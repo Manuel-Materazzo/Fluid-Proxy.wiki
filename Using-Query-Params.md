@@ -6,6 +6,9 @@ The GET /queryparam endpoint accepts a variety of parameters, each offering a so
 
 In the following sections, we’ll explore each parameter in detail, providing a description, example usage, and URL-encoded example for each one.
 
+> [!NOTE]  
+> This endpoint can be invoked with any method (`GET`,`DELETE`,`OPTIONS`...) and by default will use the same method to request the proxied url. To change this behaviour, you can use the `requestMethod` parameter.
+
 > [!IMPORTANT]  
 > Query params **MUST** be UrlEncoded to avoid disasters, see examples.
 ***
