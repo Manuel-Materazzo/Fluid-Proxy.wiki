@@ -7,9 +7,6 @@ This endpoint provides an alternative way to proxy web requests, using path vari
 
 If you still find the path variable approach more suitable for your specific use case, in the following sections, we’ll explore each path variable in detail, providing a description and example usage for each one.
 
-> [!NOTE]  
-> This endpoint can be invoked with any method (`GET`,`DELETE`,`OPTIONS`...) and by default will use the same method to request the proxied url. To change this behaviour, you can use the `REQUEST_METHOD` variable.
-
 > [!IMPORTANT]  
 > Path variables **MUST** be UrlEncoded to avoid disasters, see examples.
 ***
