@@ -1,4 +1,4 @@
-## `GET` `/path-variable/{REQUEST_METHOD}/{REQUEST_HEADERS}/{REWRITE_URLS}/{REQUEST_BODY}/{URL}`
+## `/path-variable/{REQUEST_METHOD}/{REQUEST_HEADERS}/{REWRITE_URLS}/{REQUEST_BODY}/{URL}`
 
 This endpoint provides an alternative way to proxy web requests, using path variables. It offers a subset of the functionality compared to other endpoint, and is designed to manipulate the request sent to the target website when you have no better choices.
 
@@ -6,6 +6,9 @@ This endpoint provides an alternative way to proxy web requests, using path vari
 > This is **NOT** the recomended way to use Fluid-Proxy, [Using Query Params](Using-Query-Params) approach should cover almost any use case and is less prone to errors.
 
 If you still find the path variable approach more suitable for your specific use case, in the following sections, we’ll explore each path variable in detail, providing a description and example usage for each one.
+
+> [!NOTE]  
+> This endpoint can be invoked with any method (`GET`,`DELETE`,`OPTIONS`...) and by default will use the same method to request the proxied url. To change this behaviour, you can use the `REQUEST_METHOD` variable.
 
 > [!IMPORTANT]  
 > Path variables **MUST** be UrlEncoded to avoid disasters, see examples.
