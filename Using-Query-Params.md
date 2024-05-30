@@ -32,7 +32,7 @@ In the following sections, we’ll explore each parameter in detail, providing a
 | Parameter | Description | Example | UrlEncoded Example |
 | :-- | :-- | :-- | :-- |
 | `errorStatusAlwaysOk` | Ignores the status code returned by the fetched url and always returns 200OK along with the error message. | `true` | `true` |
-| `errorResponseType` | Reformats the body of the error response. Valid options are `default`(a custom error message along with the status code and the error message from the original url), `text`(only the unchanged error message from the original url), `json`(a custom error message, the original error message and the status code formatted in json fashion), `httpcats`(an image of a cat portraying the status code) | `json` | `json` | 
+| `errorResponseType` | Reformats the body of the error response. Valid options are:<ul><li>`default`: a custom error message along with the status code and the error message from the original url.</li><li>`text`: only the unchanged error message from the original url.</li><li>`json`: a custom error message, the original error message and the status code formatted in json fashion.</li><li>`httpcats`: an image of a cat portraying the status code.</li></ul>| `json` | `json` | 
 
 ## Sample Call
 ```
