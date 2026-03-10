@@ -15,7 +15,7 @@ In the following sections, we’ll explore each parameter in detail, providing a
 #### Request Manipulation
 | Parameter | Description | Example |
 | :-- | :-- | :-- |
-| `host` | The url to fetch | `http://example.com` |
+| `requestUrl` | The url to fetch | `http://example.com` |
 | `requestHeaders` | Every key-value pair within this object will be sent to the proxed URL while fetching. |`{"referer":"http://example.com/","foo":"bar"}` | 
 | `requestBody` | This object will be sent as it is to the proxed URL as the request body while fetching. |`{"foo":"bar"}`
 | `requestMethod` | The method to use for the request, can be `GET`, `POST`, `PUT`, `PATCH`, `DELETE` or `OPTIONS`. Any non-standard method should also be fine. |`GET` |
@@ -26,7 +26,9 @@ In the following sections, we’ll explore each parameter in detail, providing a
 | `responseHeaders` | Every key-value pair within this object will be added/replaced to the fetched response headers. Note that common permissive CORS and X-Frame-Options headers are already added by default. | `{"referer":"http://example.com/","foo":"bar"}` |
 | `responseBodyHtmlAppend` | Every `key` within this object represents a **CSS selector**. After the proxed URL is fetched, the body will be queried with a `querySelectorAll(key)` and the `value` will be appended as **last child** of every matched element. Works only with HTML responses. |`{"body":"<p>hello from the bottom of the page</p>"}` |
 | `responseBodyHtmlPrepend` |Every `key` within this object represents a **CSS selector**. After the proxed URL is fetched, the body will be queried with a `querySelectorAll(key)` and the `value` will be appended as **first child** of every matched element. Works only with HTML responses. | `{"body":"<style>background: red;</style>"}` |
-| `responseBodyRegexReplace` | Every `key` within this object represents a **RegExp expression**. After the proxed URL is fetched, the body will be searched with every RegExp, and any matches will be replaced with the `value`. |`{"\d+":"numbers begone!"}` |
+| `responseBodyRegexReplace` | Every `key` within this object represents a **RegExp expression**. After the proxed URL is fetched, the body will be searched with every RegExp, and any matches will be replaced with the `value`. Patterns are validated for safety; unsafe regex patterns that could cause catastrophic backtracking are rejected. |`{"\d+":"numbers begone!"}` |
+| `responseRewriteUrls` | When enabled, will edit the fetched response body and rewrite any relative URL to a full proxied URL. |`true` |
+| `responseProxyUrlsAttributeOnly` | When URL rewriting is enabled, controls whether URL replacement is limited to HTML attributes only (`href`, `src`, `action`, etc.) or applied to the entire body. Defaults to `true`. Set to `false` for legacy full-body replacement. |`false` |
 
 #### Error Manipulation
 | Parameter | Description | Example |
@@ -37,7 +39,7 @@ In the following sections, we’ll explore each parameter in detail, providing a
 ## Sample Call
 ```
 curl --location 'localhost:3000/header' \
---header 'Host: https://example.com' \
+--header 'requestUrl: https://example.com' \
 --header 'responseHeaders: {"foo":"bar"}' \
 --header 'responseBodyHtmlAppend: {"body":"<p>body tag append</p>"}' \
 --header 'responseBodyHtmlPrepend: {"body":"<p>body tag prepend</p>"}' \
